@@ -10,16 +10,11 @@
 
 const fs = require('fs');
 const path = require('path');
+const wrapTheme = require('./worker-template.js');
 
 const DEFAULT_THEME = path.join(__dirname, 'live', 'matrix-runner.html');
 const SOURCE = process.argv[2] ? path.resolve(process.argv[2]) : DEFAULT_THEME;
 const OUTPUT = path.join(__dirname, 'worker.js');
-
-// Add/remove status codes here to change which upstream failures trigger
-// the maintenance page. 502/521/522/523/530 are Cloudflare's standard
-// "origin unreachable" family; a thrown fetch (network-level failure,
-// e.g. the origin is completely down) is always caught too.
-const TRIGGER_STATUSES = [502, 521, 522, 523, 530];
 
 if (!fs.existsSync(SOURCE)) {
   console.error('Theme file not found:', SOURCE);
@@ -29,36 +24,7 @@ if (!fs.existsSync(SOURCE)) {
 
 const html = fs.readFileSync(SOURCE, 'utf8');
 
-const worker = [
-  'const HTML = ' + JSON.stringify(html) + ';',
-  '',
-  'const TRIGGER_STATUSES = ' + JSON.stringify(TRIGGER_STATUSES) + ';',
-  '',
-  'export default {',
-  '  async fetch(request, env, ctx) {',
-  '    try {',
-  '      const response = await fetch(request);',
-  '      if (TRIGGER_STATUSES.includes(response.status)) {',
-  '        return maintenancePage();',
-  '      }',
-  '      return response;',
-  '    } catch (err) {',
-  '      return maintenancePage();',
-  '    }',
-  '  }',
-  '};',
-  '',
-  'function maintenancePage() {',
-  '  return new Response(HTML, {',
-  '    status: 503,',
-  '    headers: {',
-  '      "Content-Type": "text/html;charset=UTF-8",',
-  '      "Retry-After": "120",',
-  '      "Cache-Control": "no-store"',
-  '    }',
-  '  });',
-  '}',
-].join('\n');
+const worker = wrapTheme(html);
 
 fs.writeFileSync(OUTPUT, worker);
 console.log('worker.js written:', worker.length, 'bytes  (theme:', path.relative(__dirname, SOURCE), ')');

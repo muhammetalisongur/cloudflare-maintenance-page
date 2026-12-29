@@ -12,6 +12,11 @@ visitors have something better to look at than a generic error screen while
 you fix things. All plain HTML/CSS/JS, no framework, no build step to
 preview; dark/light and `prefers-reduced-motion` aware; English only.
 
+**[Try all 13 themes in the gallery](https://muhammetalisongur.github.io/cloudflare-maintenance-page/)** and
+download a ready `worker.js` for the one you like.
+
+[![Four of the themes: Matrix Runner, Submarine, Paper Plane and Repair Robot](gallery/social.png)](https://muhammetalisongur.github.io/cloudflare-maintenance-page/)
+
 ## Structure
 
 ```
@@ -20,6 +25,8 @@ preview; dark/light and `prefers-reduced-motion` aware; English only.
 │   └── matrix-runner.html    the theme currently deployed to production
 ├── designs/                   12 alternate themes — pick one to deploy instead
 ├── build-worker.js            wraps a theme into worker.js
+├── worker-template.js         the worker around the theme, shared with the gallery
+├── index.html, gallery/       the gallery page (GitHub Pages)
 └── test/
     └── game-sim.js            headless fairness/physics test for the mini-game
 ```
@@ -85,6 +92,9 @@ it's plain HTML/CSS/JS with no framework.
 
 ### 2. Build the worker
 
+Without Node: download `worker.js` from the
+[gallery](https://muhammetalisongur.github.io/cloudflare-maintenance-page/#install) and go on with step 3.
+
 ```bash
 node build-worker.js                        # builds live/matrix-runner.html (the deployed default)
 node build-worker.js designs/minimal.html   # or build any theme from the gallery instead
@@ -135,8 +145,8 @@ bind hostnames that actually serve real content from an origin — a
 hostname that's pure edge-side redirect (a Redirect Rule with no backend)
 never reaches your origin, so the worker has nothing to catch there.
 
-Prefer the dashboard? **Workers & Pages → your worker → Triggers → Add
-Route** does the same thing with no `curl` involved.
+Prefer the dashboard? **Workers & Pages → your worker → Settings →
+Domains & Routes → Add → Route** does the same thing with no `curl` involved.
 
 `example.com` here is a placeholder — the deploy commands never need your
 real domain hard-coded anywhere in this repo; you only type it into the
