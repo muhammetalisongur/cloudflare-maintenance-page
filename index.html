@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudflare Maintenance Page – 13 themes for the day your server is down</title>
+<meta name="description" content="A Cloudflare Worker that shows a maintenance page while your server cannot be reached. Try the 13 themes, four of them with a game, and download the one you like.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f15" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://muhammetalisongur.github.io/cloudflare-maintenance-page/">
+<link rel="icon" href="gallery/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A maintenance page for the day your server is down">
+<meta property="og:description" content="13 themes for Cloudflare Workers, four of them with a game. Try them and download the one you like.">
+<meta property="og:url" content="https://muhammetalisongur.github.io/cloudflare-maintenance-page/">
+<meta property="og:image" content="https://muhammetalisongur.github.io/cloudflare-maintenance-page/gallery/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="gallery/gallery.css">
+<script src="worker-template.js" defer></script>
+<script src="gallery/gallery.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#themes">Skip to the themes</a>
+<header class="top">
+  <a class="brand" href="#top"><img src="gallery/icon.svg" width="28" height="28" alt="">Maintenance Page</a>
+  <nav aria-label="Page">
+    <a href="#themes">Themes</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/muhammetalisongur/cloudflare-maintenance-page">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="words">
+    <h1>Your server is down. Your visitors see this.</h1>
+    <p>A Cloudflare Worker that shows your own page instead of the error screen while your server cannot be reached. Choose one of 13 themes.</p>
+    <p class="actions"><a class="button" href="#themes">See the themes</a><a class="quiet" href="#install">How to install</a></p>
+  </div>
+  <figure class="browser">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>example.com</span><b>503</b></div>
+    <iframe src="live/matrix-runner.html" title="Matrix Runner, a theme with a game"></iframe>
+    <figcaption>Click the page, then jump with Space or a tap.</figcaption>
+  </figure>
+</section>
+
+<section id="themes" aria-labelledby="themes-title">
+  <h2 id="themes-title">13 themes</h2>
+  <p class="lead">Open one to try it at full size, on a computer or a phone.</p>
+  <ul class="cards"></ul>
+  <noscript><p>The themes open with JavaScript. They are also in the <a href="https://github.com/muhammetalisongur/cloudflare-maintenance-page/tree/main/designs">designs folder on GitHub</a>.</p></noscript>
+</section>
+
+<section id="how" aria-labelledby="how-title">
+  <h2 id="how-title">What it does</h2>
+  <div class="facts">
+    <div><h3>Stays out of the way</h3><p>While your server answers, every request passes through unchanged.</p></div>
+    <div><h3>Steps in by itself</h3><p>When Cloudflare cannot reach your server (502, 521, 522, 523 or 530), visitors get your page.</p></div>
+    <div><h3>Safe for search engines</h3><p>The page is sent with status 503 and Retry-After, and is never cached.</p></div>
+    <div><h3>One file</h3><p>Each theme is a single HTML file without a framework or outside requests. Change the text and colours as you like.</p></div>
+  </div>
+</section>
+
+<section id="install" aria-labelledby="install-title">
+  <h2 id="install-title">Install</h2>
+  <p class="lead">Your domain has to be on Cloudflare. The free plan covers 100,000 requests a day.</p>
+  <ol class="steps">
+    <li><h3>Download a theme</h3>
+      <p>The file holds the Worker and the page.</p>
+      <p class="get"><label for="theme">Theme</label><select id="theme"></select><button type="button" class="button" id="download">Download worker.js</button></p>
+      <p class="said" role="status"></p></li>
+    <li><h3>Create the Worker</h3>
+      <p>In the Cloudflare dashboard open <b>Workers &amp; Pages</b>, create a Worker, replace its code with the file and deploy it.</p></li>
+    <li><h3>Connect your domain</h3>
+      <p>In the Worker open <b>Settings → Domains &amp; Routes → Add → Route</b>, choose your domain and enter <code>example.com/*</code> with your own address. Set the route to <b>fail open</b>, so your site keeps working if the daily limit is reached.</p></li>
+  </ol>
+  <p>Prefer the command line? The <a href="https://github.com/muhammetalisongur/cloudflare-maintenance-page#deploying">README</a> has the commands.</p>
+</section>
+</main>
+
+<footer>
+  <p>Made by <a href="https://masongur.com">Muhammet Ali Songur</a> · <a href="https://github.com/muhammetalisongur/cloudflare-maintenance-page">Source on GitHub</a></p>
+  <p>An independent project, not affiliated with Cloudflare.</p>
+</footer>
+
+<dialog class="viewer" aria-labelledby="viewer-title">
+  <div class="tools">
+    <h2 id="viewer-title"></h2>
+    <div class="sizes" role="group" aria-label="Size"><button type="button" data-size="wide" aria-pressed="true">Computer</button><button type="button" data-size="phone" aria-pressed="false">Phone</button></div>
+    <button type="button" class="button" id="viewer-download">Download</button>
+    <button type="button" class="round" id="previous" aria-label="Previous theme">‹</button>
+    <button type="button" class="round" id="next" aria-label="Next theme">›</button>
+    <button type="button" class="round" id="close" aria-label="Close">×</button>
+  </div>
+  <div class="stage"></div>
+</dialog>
+</body>
+</html>
