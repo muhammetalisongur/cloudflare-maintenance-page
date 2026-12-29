@@ -225,6 +225,10 @@ unreachable" family — plus any thrown `fetch` (a fully dead origin, no
 response at all). Edit the `TRIGGER_STATUSES` array at the top of
 `build-worker.js` to add or remove codes, then rebuild.
 
+## Support
+
+If this page is useful to you, you can [sponsor it](https://github.com/sponsors/muhammetalisongur).
+
 ## License
 
 [MIT](LICENSE) — use it, theme it, ship it.
